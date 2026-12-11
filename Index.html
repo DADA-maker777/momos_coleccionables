@@ -1,0 +1,1789 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Momo's Coleccionables</title>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+
+        /* TIPOGRAFÍAS */
+        @font-face {
+            font-family: 'Poppins';
+            src: url('Poppins-Medium.ttf') format('truetype');
+            font-weight: 500;
+        }
+
+        @font-face {
+            font-family: 'Poppins';
+            src: url('Poppins-Bold.ttf') format('truetype');
+            font-weight: 700;
+        }
+
+        @font-face {
+            font-family: 'Quadaptor';
+            src: url('Quadaptor.ttf') format('truetype');
+            font-weight: normal;
+        }
+
+        /* DESPLAZAMIENTO SUAVE */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* FONDO DE LA PÁGINA */
+        body {
+            background-color: #222831;
+            margin: 0;
+            min-height: 750vh;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+
+        /* RECTÁNGULO SUPERIOR FIJO */
+        .fondo-superior {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background-color: #222831;
+            z-index: 998;
+        }
+
+        /* LOGO */
+        .logo {
+            position: fixed;
+            top: 20px;
+            left: 40px;
+            width: 270px;
+            height: auto;
+            z-index: 998;
+            cursor: pointer;
+        }
+
+        /* BARRA DE BÚSQUEDA */
+        .barra-busqueda {
+            position: fixed;
+            top: 42px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            max-width: calc(100% - 450px);
+            height: 45px;
+            display: flex;
+            align-items: center;
+            background-color: #DCE3EB;
+            border-radius: 25px;
+            padding: 0 18px;
+            box-sizing: border-box;
+            z-index: 998;
+        }
+
+        .barra-busqueda input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            color: #222831;
+        }
+
+        .barra-busqueda input::placeholder {
+            color: #687786;
+        }
+
+        .icono-busqueda {
+            width: 21px;
+            height: 21px;
+            color: #394B5A;
+            flex-shrink: 0;
+        }
+
+        /* NOTIFICACIONES */
+        .icono-notificaciones {
+            position: fixed;
+            top: 50px;
+            right: 150px;
+            width: 40px;
+            height: 40px;
+            color: #F5FAFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 998;
+            transition: transform 0.3s ease;
+        }
+
+        .icono-notificaciones svg {
+            width: 45px;
+            height: 45px;
+            stroke-width: 2.2;
+        }
+
+        .icono-notificaciones:hover {
+            transform: scale(1.1);
+        }
+
+        .punto-notificacion {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 10px;
+            height: 10px;
+            background-color: #E53935;
+            border: 2px solid #222831;
+            border-radius: 50%;
+        }
+
+        /* PERFIL */
+        .icono-perfil {
+            position: fixed;
+            top: 50px;
+            right: 90px;
+            width: 40px;
+            height: 40px;
+            background-color: #F5FAFF;
+            color: #222831;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 998;
+            transition: transform 0.3s ease;
+        }
+
+        .icono-perfil svg {
+            width: 27px;
+            height: 27px;
+            stroke-width: 2.5;
+        }
+
+        .icono-perfil:hover {
+            transform: scale(1.08);
+        }
+
+        /* ICONOS DEL MENÚ */
+        .icono-menu,
+        .icono-cerrar {
+            position: fixed;
+            top: 50px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 998;
+            transition: color 0.3s ease;
+        }
+
+        .icono-menu {
+            color: white;
+        }
+
+        .icono-cerrar {
+            color: #394B5A;
+            display: none;
+        }
+
+        .icono-cerrar.visible {
+            display: block;
+            z-index: 1003;
+        }
+
+        .icono-menu.oculto {
+            display: none;
+        }
+
+        /* FONDO OSCURO DEL MENÚ */
+        .fondo-oscuro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.55);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            z-index: 1000;
+        }
+
+        .fondo-oscuro.activo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* MENÚ DESPLEGABLE */
+        .menu-desplegable {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 33.333vw;
+            height: 100vh;
+            background-color: #DCE3EB;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 110px 35px 30px;
+            box-sizing: border-box;
+            z-index: 1002;
+            transform: translateX(100%);
+            transition: transform 0.4s ease;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+        }
+
+        .menu-desplegable.activo {
+            transform: translateX(0);
+        }
+
+        .menu-desplegable a {
+            color: #222831;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 15px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .menu-desplegable a:hover {
+            background-color: #C3CEDB;
+        }
+
+        /* CARRUSEL */
+        .carrusel {
+            width: 1470px;
+            height: 610px;
+            margin: 100px auto 0;
+            overflow: hidden;
+            border-radius: 25px;
+        }
+
+        .imagenes {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            animation: deslizar 12s infinite;
+        }
+
+        .imagenes img {
+            width: 33.3333%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes deslizar {
+            0%, 30% {
+                transform: translateX(0);
+            }
+
+            33%, 63% {
+                transform: translateX(-33.3333%);
+            }
+
+            66%, 96% {
+                transform: translateX(-66.6666%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* PRESENTACIÓN */
+        .presentacion {
+            width: 90%;
+            max-width: 1100px;
+            margin: 85px auto 0;
+            text-align: center;
+            color: #F5FAFF;
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            line-height: 1.5;
+        }
+
+        .presentacion p:first-child {
+            margin: 0 0 25px;
+            font-weight: 950;
+        }
+
+        .presentacion .descripcion {
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* TÍTULO DEL CATÁLOGO */
+        .titulo-catalogo {
+            width: 75%;
+            max-width: 1200px;
+            margin: 100px auto 0;
+            color: #F5FAFF;
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        /* DESPLAZAMIENTO DEL CATÁLOGO */
+        #catalogo {
+            scroll-margin-top: 140px;
+        }
+
+        /* DESPLAZAMIENTO DE CONÓCENOS */
+        #porque-existimos {
+            scroll-margin-top: 100px;
+        }
+
+        /* DESPLAZAMIENTO DE SERVICIOS */
+        #servicios {
+            scroll-margin-top: 100px;
+        }
+
+        /* DESPLAZAMIENTO DE CONTACTOS */
+        #contacto {
+            scroll-margin-top: 140px;
+        }
+
+        /* CATEGORÍAS */
+        .categorias {
+            width: 75%;
+            max-width: 1200px;
+            margin: 25px auto 0;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 25px;
+        }
+
+        .categoria {
+            text-align: center;
+            text-decoration: none;
+            color: #F5FAFF;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .categoria-imagen {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: #39414D;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .categoria-imagen img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+        }
+
+        .categoria p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            margin: 8px 0 0;
+        }
+
+        .categoria:hover {
+            transform: translateY(-6px);
+        }
+
+        /* PRIMERA SECCIÓN DE INFORMACIÓN */
+        .seccion-informacion {
+            position: relative;
+            width: 100%;
+            max-width: 1470px;
+            min-height: 700px;
+            margin: 150px auto 0;
+            padding: 30px;
+            box-sizing: border-box;
+            background-color: #DCE3EB;
+            border-radius: 50px;
+        }
+
+        .titulo-informacion {
+            width: 38%;
+            margin: 150px 0 12px 8%;
+            color: #222831;
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .texto-informacion {
+            width: 38%;
+            margin: 0 0 0 8%;
+            color: #222831;
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .imagen-informacion {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 10px;
+            right: 5%;
+            top: 60%;
+            transform: translateY(-50%);
+        }
+
+        /* BORDES DEL CONTENEDOR */
+        .contenedor-secciones > .seccion-informacion {
+            border-radius: 50px 50px 0 0 !important;
+        }
+
+        .contenedor-secciones > .seccion-informacion-inversa {
+            border-radius: 0 0 50px 50px !important;
+        }
+
+        /* SEGUNDA SECCIÓN */
+        .seccion-informacion-inversa {
+            width: 100%;
+            max-width: 1470px;
+            min-height: 700px;
+            margin: 0 auto;
+            padding: 30px;
+            box-sizing: border-box;
+            background-color: #DCE3EB;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            gap: 50px;
+        }
+
+        .imagen-inversa {
+            width: 600px;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .contenido-inverso {
+            width: 38%;
+            margin-right: 5%;
+        }
+
+        .titulo-inverso {
+            color: #222831;
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 12px;
+            text-align: left;
+        }
+
+        .texto-inverso {
+            color: #222831;
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.6;
+            margin: 0;
+            text-align: left;
+        }
+
+        /* TABLETS */
+        @media (max-width: 900px) {
+            .categorias {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* PANTALLAS PEQUEÑAS */
+        @media (max-width: 700px) {
+
+            .logo {
+                width: 110px;
+                left: 15px;
+            }
+
+            .barra-busqueda {
+                width: calc(100% - 180px);
+                max-width: none;
+                height: 40px;
+                top: 25px;
+            }
+
+            .icono-notificaciones {
+                right: 100px;
+                width: 32px;
+                height: 32px;
+            }
+
+            .icono-notificaciones svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .icono-perfil {
+                right: 60px;
+                width: 32px;
+                height: 32px;
+            }
+
+            .icono-perfil svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .icono-menu,
+            .icono-cerrar {
+                right: 15px;
+                width: 32px;
+                height: 32px;
+            }
+
+            .menu-desplegable {
+                width: 80vw;
+            }
+
+            .carrusel {
+                width: 95%;
+                height: 300px;
+            }
+
+            .presentacion {
+                width: 90%;
+                font-size: 16px;
+                margin-top: 30px;
+            }
+
+            .seccion-informacion {
+                width: 90%;
+                min-height: 200px;
+                padding: 20px;
+            }
+
+            .titulo-informacion {
+                width: 100%;
+                margin: 20px 0 12px;
+                font-size: 22px;
+            }
+
+            .texto-informacion {
+                width: 100%;
+                margin: 0;
+                font-size: 16px;
+            }
+
+            .imagen-informacion {
+                position: relative;
+                display: block;
+                width: 100%;
+                max-width: 300px;
+                height: 300px;
+                margin: 30px auto;
+                right: auto;
+                top: auto;
+                transform: none;
+            }
+
+            .seccion-informacion-inversa {
+                width: 90%;
+                min-height: auto;
+                margin-top: 0;
+                padding: 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .imagen-inversa {
+                width: 100%;
+                max-width: 300px;
+                height: 300px;
+            }
+
+            .contenido-inverso {
+                width: 100%;
+                margin: 0;
+            }
+
+            .titulo-inverso {
+                font-size: 22px;
+            }
+
+            .texto-inverso {
+                font-size: 16px;
+            }
+        }
+
+        /* CELULARES PEQUEÑOS */
+        @media (max-width: 500px) {
+            .categorias {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+
+            .categoria p {
+                font-size: 14px;
+            }
+        }
+
+        /* VISIÓN, MISIÓN Y VALORES */
+        .identidad-momo {
+            width: 100%;
+            padding: 100px 0 120px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background-color: #222831;
+            overflow: hidden;
+        }
+
+        .bloque-info {
+            width: 40%;
+            min-height: 195px;
+            padding: 35px 50px;
+            box-sizing: border-box;
+            background-color: #DCE3EB;
+            color: #222831;
+            border-radius: 25px;
+        }
+
+        .bloque-info h2 {
+            margin: 0 0 14px;
+            font-family: 'Quadaptor', 'Poppins', sans-serif;
+            font-size: 25px;
+            font-weight: normal;
+        }
+
+        /* DESCRIPCIONES EN NEGRITAS */
+        .bloque-info p,
+        .bloque-info li {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .bloque-info p {
+            margin: 0;
+        }
+
+        .bloque-info ul {
+            margin: 25px 0 0;
+            padding-left: 25px;
+        }
+
+        .bloque-info li {
+            padding-left: 10px;
+        }
+
+        .vision {
+            align-self: flex-start;
+            margin-left: 13%;
+        }
+
+        .mision {
+            align-self: center;
+            margin-left: 8%;
+        }
+
+        .valores {
+            align-self: flex-end;
+            margin-right: 10%;
+        }
+
+        /* VISIÓN, MISIÓN Y VALORES EN CELULARES */
+        @media (max-width: 700px) {
+            .identidad-momo {
+                padding: 60px 0 80px;
+                gap: 20px;
+            }
+
+            .bloque-info {
+                width: 85%;
+                min-height: auto;
+                padding: 28px;
+            }
+
+            .vision,
+            .mision,
+            .valores {
+                align-self: center;
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .bloque-info h2 {
+                font-size: 22px;
+            }
+
+            .bloque-info p,
+            .bloque-info li {
+                font-size: 15px;
+            }
+        }
+
+        /* SECCIÓN DE SERVICIOS */
+        .seccion-servicios {
+            width: 100%;
+            min-height: 950px;
+            padding: 70px 8% 90px;
+            box-sizing: border-box;
+            background-color: #DCE3EB;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 35px;
+        }
+
+        /* TÍTULO SERVICIOS */
+        .titulo-servicios {
+            margin: 0 0 38px;
+            padding: 14px 48px;
+            min-width: 370px;
+            text-align: center;
+            color: #DCE3EB;
+            background-color: #222831;
+            border-radius: 17px;
+            font-family: 'Quadaptor', 'Poppins', sans-serif;
+            font-size: 42px;
+            font-weight: normal;
+            box-sizing: border-box;
+        }
+
+        /* REJILLA DE LOS OCHO SERVICIOS */
+        .rejilla-servicios {
+            width: 100%;
+            max-width: 1150px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 48px;
+            row-gap: 11px;
+        }
+
+        /* BOTONES INTERACTIVOS */
+        .boton-servicio {
+            min-height: 40px;
+            padding: 8px 16px;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            background-color: #222831;
+            color: #DCE3EB;
+            font-family: 'Poppins', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s ease,
+                        background-color 0.2s ease,
+                        color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .boton-servicio:hover,
+        .boton-servicio:focus-visible {
+            background-color: #394B5A;
+            color: #FFFFFF;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(34, 40, 49, 0.2);
+            outline: none;
+        }
+
+        .boton-servicio:active {
+            transform: scale(0.98);
+        }
+
+        /* SERVICIOS EN CELULARES */
+        @media (max-width: 700px) {
+            .seccion-servicios {
+                min-height: auto;
+                padding: 55px 7% 65px;
+            }
+
+            .titulo-servicios {
+                min-width: 0;
+                width: min(100%, 370px);
+                margin-bottom: 28px;
+                padding: 13px 20px;
+                font-size: 32px;
+            }
+
+            .rejilla-servicios {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .boton-servicio {
+                min-height: 44px;
+                font-size: 15px;
+            }
+        }
+
+        /* SECCIÓN DE NOVEDADES */
+        .seccion-novedades {
+            width: 100%;
+            max-width: 1150px;
+        }
+
+        .encabezado-novedades {
+            width: 100%;
+            max-width: 1150px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 14px;
+            margin: 85px 0 30px;
+        }
+
+        .titulo-novedades {
+            margin: 0;
+            color: #222831;
+            font-family: 'Quadaptor', 'Poppins', sans-serif;
+            font-size: 42px;
+            font-weight: normal;
+        }
+
+        .flecha-novedades {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #222831;
+            font-size: 48px;
+            line-height: 1;
+            cursor: default;
+        }
+
+        .rejilla-novedades {
+            width: 100%;
+            max-width: 1150px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .imagen-novedad {
+            display: block;
+            width: 100%;
+            height: 445px;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+        }
+
+        .imagen-novedad:hover {
+            transform: scale(1.02);
+        }
+
+        /* AMPLIACIÓN DE IMÁGENES DE NOVEDADES */
+        .modal-novedades {
+            position: fixed;
+            inset: 0;
+            z-index: 1300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            box-sizing: border-box;
+            background: rgba(0, 0, 0, 0.85);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .modal-novedades.abierto {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .imagen-ampliada-novedad {
+            display: block;
+            max-width: 90vw;
+            max-height: 88vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .cerrar-modal-novedades {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: #F5FAFF;
+            color: #222831;
+            font-size: 30px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        @media (max-width: 700px) {
+            .encabezado-novedades {
+                margin: 60px 0 25px;
+            }
+
+            .titulo-novedades {
+                font-size: 32px;
+            }
+
+            .flecha-novedades {
+                font-size: 38px;
+            }
+
+            .rejilla-novedades {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .modal-novedades {
+                padding: 18px;
+            }
+
+            .cerrar-modal-novedades {
+                top: 12px;
+                right: 12px;
+            }
+        }
+
+        /* =================================
+           SECCIÓN DE CONTACTO
+        ================================= */
+
+        .seccion-contacto {
+            width: 100%;
+            min-height: 800px;
+            padding: 50px 4.5%;
+            box-sizing: border-box;
+            background-color: #222831;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        /* INFORMACIÓN DE CONTACTO */
+        .informacion-contacto {
+            color: #F5FAFF;
+            font-family: 'Poppins', sans-serif;
+            padding-top: 25px;
+        }
+
+        .titulo-contacto {
+            margin: 0 0 45px;
+            font-family: 'Quadaptor', 'Poppins', sans-serif;
+            font-size: 32px;
+            font-weight: normal;
+        }
+
+        .datos-contacto {
+            margin-bottom: 24px;
+            font-size: 15px;
+            line-height: 1.35;
+        }
+
+        .datos-contacto strong {
+            font-weight: 700;
+        }
+
+        .datos-contacto p {
+            margin: 0;
+        }
+
+        /* CONTENEDOR DEL FORMULARIO */
+        .contenedor-contacto {
+            width: 100%;
+            min-height: 750px;
+            padding: 55px 30px 40px;
+            box-sizing: border-box;
+            background-color: #394B5A;
+            border: 6px solid #F5FAFF;
+            border-radius: 100px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* FORMULARIO */
+        .formulario-contacto {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .campo-contacto {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .campo-contacto label {
+            display: block;
+            margin: 0 0 7px 10px;
+            color: #F5FAFF;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .campo-contacto input,
+        .campo-contacto textarea {
+            width: 100%;
+            padding: 10px 15px;
+            box-sizing: border-box;
+            border: 2px solid #F5FAFF;
+            border-radius: 18px;
+            outline: none;
+            background-color: #222831;
+            color: #F5FAFF;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+        }
+
+        .campo-contacto input {
+            height: 50px;
+        }
+
+        .campo-contacto textarea {
+            height: 207px;
+            resize: vertical;
+        }
+
+        .campo-contacto input:focus,
+        .campo-contacto textarea:focus {
+            border-color: #AFC5D9;
+        }
+
+        /* BOTÓN ENVIAR */
+        .boton-enviar-contacto {
+            width: 255px;
+            min-height: 75px;
+            margin: 25px auto 0;
+            border: none;
+            border-radius: 18px;
+            background-color: #222831;
+            color: #F5FAFF;
+            font-family: 'Quadaptor', 'Poppins', sans-serif;
+            font-size: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s ease,
+                        transform 0.3s ease;
+        }
+
+        .boton-enviar-contacto:hover {
+            background-color: #18212B;
+            transform: translateY(-3px);
+        }
+
+        /* CONTACTO EN CELULARES */
+        @media (max-width: 700px) {
+
+            .seccion-contacto {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                padding: 45px 7%;
+            }
+
+            .informacion-contacto {
+                padding-top: 0;
+            }
+
+            .titulo-contacto {
+                font-size: 27px;
+                margin-bottom: 30px;
+            }
+
+            .datos-contacto {
+                font-size: 14px;
+            }
+
+            .contenedor-contacto {
+                min-height: 680px;
+                padding: 40px 22px;
+                border-radius: 55px;
+                border-width: 5px;
+            }
+
+            .campo-contacto input {
+                height: 48px;
+            }
+
+            .campo-contacto textarea {
+                height: 170px;
+            }
+
+            .boton-enviar-contacto {
+                width: 80%;
+                min-height: 60px;
+                font-size: 22px;
+            }
+        }
+
+        /* FRANJA DECORATIVA INFERIOR */
+        .franja-patrones {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .franja-patrones img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* LOGO INFERIOR */
+        .logo-inferior {
+            width: 280px;
+            height: auto;
+            display: block;
+            margin: 30px 0 30px 4.5%;
+        }
+
+        /* CONTENEDOR INFERIOR */
+        .contenedor-logo-inferior {
+            position: relative;
+            min-height: 110px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* COPYRIGHT INFERIOR */
+        .copyright-inferior {
+            position: absolute;
+            right: 4.5%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin: 0;
+            color: #F5FAFF;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            text-align: right;
+        }
+
+        /* LOGO Y COPYRIGHT EN CELULARES */
+        @media (max-width: 700px) {
+            .contenedor-logo-inferior {
+                min-height: 100px;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                padding: 20px 7%;
+                box-sizing: border-box;
+            }
+
+            .logo-inferior {
+                width: 150px;
+                margin: 0;
+            }
+
+            .copyright-inferior {
+                position: static;
+                transform: none;
+                font-size: 10px;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- RECTÁNGULO SUPERIOR -->
+    <div class="fondo-superior"></div>
+
+    <!-- LOGO -->
+    <img
+        src="MM Logos B.png"
+        class="logo"
+        alt="Logo Momo's"
+        onclick="irAlInicio()"
+    >
+
+    <!-- BARRA DE BÚSQUEDA -->
+    <div class="barra-busqueda">
+        <input type="text" placeholder="Buscar figuras...">
+        <i data-lucide="search" class="icono-busqueda"></i>
+    </div>
+
+    <!-- NOTIFICACIONES -->
+    <div class="icono-notificaciones">
+        <i data-lucide="bell"></i>
+        <span class="punto-notificacion"></span>
+    </div>
+
+    <!-- PERFIL -->
+    <div class="icono-perfil">
+        <i data-lucide="user-round"></i>
+    </div>
+
+    <!-- MENÚ -->
+    <i data-lucide="menu" class="icono-menu" id="boton-menu"></i>
+    <i data-lucide="x" class="icono-cerrar" id="boton-cerrar"></i>
+
+    <div class="fondo-oscuro" id="fondo-oscuro"></div>
+
+    <div class="menu-desplegable" id="menu-desplegable">
+        <a href="#">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#porque-existimos">Conocenos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contactos</a>
+    </div>
+
+    <!-- CARRUSEL -->
+    <div class="carrusel">
+        <div class="imagenes">
+            <img src="Carrusel 1.jpg" alt="Imagen 1">
+            <img src="Carrusel 2.jpg" alt="Imagen 2">
+            <img src="Carrusel 3.jpg" alt="Imagen 3">
+        </div>
+    </div>
+
+    <!-- PRESENTACIÓN -->
+    <div class="presentacion">
+
+        <p>
+            Momo’s Coleccionables es una marca dedicada a la venta de figuras de
+            anime, videojuegos y cultura pop,
+        </p>
+
+        <p class="descripcion">
+            ofreciendo a los coleccionistas variedad de productos que representan sus
+            gustos y pasiones.
+        </p>
+
+    </div>
+
+    <!-- CATÁLOGO -->
+    <div class="titulo-catalogo" id="catalogo">
+        Catálogo &gt;
+    </div>
+
+    <!-- CATEGORÍAS -->
+    <div class="categorias">
+
+        <a href="#contacto" class="categoria">
+            <div class="categoria-imagen">
+                <img src="IMAGEN_FUNKO.png" alt="Funko Pop">
+            </div>
+            <p>Funko Pop’s</p>
+        </a>
+
+        <a href="#contacto" class="categoria">
+            <div class="categoria-imagen">
+                <img src="IMAGEN_CARTAS.jpg" alt="Juego de cartas">
+            </div>
+            <p>Juego de Cartas</p>
+        </a>
+
+        <a href="#contacto" class="categoria">
+            <div class="categoria-imagen">
+                <img src="IMAGEN_PEQUENAS.png" alt="Figuras pequeñas">
+            </div>
+            <p>Figuras Pequeñas</p>
+        </a>
+
+        <a href="#contacto" class="categoria">
+            <div class="categoria-imagen">
+                <img src="IMAGEN_MEDIANAS.png" alt="Figuras medianas">
+            </div>
+            <p>Figuras Medianas</p>
+        </a>
+
+        <a href="#contacto" class="categoria">
+            <div class="categoria-imagen">
+                <img src="IMAGEN_GRANDES.png" alt="Figuras grandes">
+            </div>
+            <p>Figuras Grandes</p>
+        </a>
+
+        <a href="#contacto" class="categoria">
+            <div class="categoria-imagen">
+                <img src="IMAGEN_PROMOCIONALES.png" alt="Promocionales">
+            </div>
+            <p>Promocionales</p>
+        </a>
+
+    </div>
+
+    <!-- SECCIONES DE INFORMACIÓN -->
+    <div class="contenedor-secciones">
+
+        <div class="seccion-informacion" id="porque-existimos">
+
+            <h2 class="titulo-informacion">
+                ¿Cómo nació?
+            </h2>
+
+            <p class="texto-informacion">
+                El dueño siempre tuvo un gran interés por coleccionar figuras relacionadas 
+                con sus series y franquicias favoritas. Sin embargo, debido a que este tipo 
+                de productos era difícil de conseguir de manera local, comenzó a adquirirlos 
+                mediante plataformas de compra en línea e importación. Con el tiempo, su 
+                colección fue creciendo considerablemente, hasta que su padre le propuso 
+                aprovechar esta afición para crear un negocio donde pudiera vender artículos 
+                coleccionables a otras personas que enfrentaran la misma dificultad para conseguirlos.
+                Finalmente, decidió convertir esta idea en realidad y comenzó su propio negocio. 
+                El nombre “Momo’s” y la mascota que representa a la marca tienen un origen personal, 
+                ya que están inspirados en su mascota, un hurón que había fallecido poco antes de la 
+                creación del negocio. La idea de utilizarlo como parte de la identidad de la marca 
+                surgió gracias a la propuesta de un familiar, convirtiéndolo así en un elemento 
+                representativo y significativo para Momo’s Coleccionables.
+
+            </p>
+
+            <img
+                src="momo imagen 1.png"
+                alt="Momo's Coleccionables"
+                class="imagen-informacion"
+            >
+
+        </div>
+
+        <div class="seccion-informacion-inversa">
+
+            <img
+                src="momo imagen 2.png"
+                alt="Momo's Coleccionables"
+                class="imagen-inversa"
+            >
+
+            <div class="contenido-inverso">
+
+                <h2 class="titulo-inverso">
+                    ¿Qué problema resuelve?
+                </h2>
+
+                <p class="texto-inverso">
+                    Momo’s Coleccionables busca resolver la dificultad de conseguir
+                    artículos de colección de forma local y segura. Al contar con los
+                    productos físicamente, los clientes pueden evitar largas esperas
+                    de semanas por envíos y reducir el riesgo de recibir artículos
+                    dañados o defectuosos. Además, tienen la posibilidad de ver y
+                    revisar los productos directamente antes de comprarlos,
+                    apreciando sus detalles y condiciones de manera física, en lugar
+                    de depender únicamente de fotografías o imágenes en línea.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- VISIÓN, MISIÓN Y VALORES -->
+    <section class="identidad-momo">
+
+        <div class="bloque-info vision">
+            <h2>VISIÓN</h2>
+            <p>
+                Ser una tienda de coleccionables referente a nivel
+                regional, reconocida por su variedad y novedades
+                para los aficionados de la cultura pop.
+            </p>
+        </div>
+
+        <div class="bloque-info mision">
+            <h2>MISIÓN</h2>
+            <p>
+                Momo’s Coleccionables nace del gusto por compartir
+                la cultura pop, ofreciendo productos difíciles de
+                conseguir y facilitando a los fans el acceso a nuevas
+                piezas para sus colecciones.
+            </p>
+        </div>
+
+        <div class="bloque-info valores">
+            <h2>VALORES</h2>
+            <ul>
+                <li>Transparencia</li>
+                <li>Respeto</li>
+                <li>Dinamismo</li>
+                <li>Entretenimiento</li>
+                <li>Nostalgia</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <!-- SECCIÓN DE SERVICIOS -->
+    <section class="seccion-servicios" id="servicios">
+
+        <h2 class="titulo-servicios">SERVICIOS</h2>
+
+        <div class="rejilla-servicios">
+
+            <button class="boton-servicio" type="button">
+                Figuras de Acción
+            </button>
+
+            <button class="boton-servicio" type="button">
+                Figuras de POP &amp; vinil
+            </button>
+
+            <button class="boton-servicio" type="button">
+                MODEL KITS &amp; GUNPLA
+            </button>
+
+            <button class="boton-servicio" type="button">
+                Figuras de RESINA
+            </button>
+
+            <button class="boton-servicio" type="button">
+                FIGURA DE COLECCIÓN
+            </button>
+
+            <button class="boton-servicio" type="button">
+                PRODUCTOS RELACIONADOS
+            </button>
+
+            <button class="boton-servicio" type="button">
+                CARTAS COLECCIONABLES
+            </button>
+
+            <button class="boton-servicio" type="button">
+                ARTÍCULOS PROMOCIONALES
+            </button>
+
+        </div>
+
+        <!-- SECCIÓN DE NOVEDADES -->
+        <section class="seccion-novedades" id="novedades">
+
+            <div class="encabezado-novedades">
+                <h2 class="titulo-novedades">NOVEDADES</h2>
+                <span class="flecha-novedades" aria-hidden="true">›</span>
+            </div>
+
+            <div class="rejilla-novedades">
+                <img src="One piece lego.png" alt="Novedad 1" class="imagen-novedad">
+                <img src="Mipha post.png" alt="Novedad 2" class="imagen-novedad">
+                <img src="Revista 2.png" alt="Novedad 3" class="imagen-novedad">
+            </div>
+
+        </section>
+
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO -->
+    <section class="seccion-contacto" id="contacto">
+
+        <!-- INFORMACIÓN DE CONTACTO -->
+        <div class="informacion-contacto">
+
+            <h2 class="titulo-contacto">CONTACTANOS</h2>
+
+            <div class="datos-contacto">
+                <strong>Dirección:</strong>
+                <p>
+                    Periférico Raúl López Sánchez 5000-Local 16,
+                    Residencial el Fresno, 27018 Torreón, Coah.
+                </p>
+            </div>
+
+            <div class="datos-contacto">
+                <strong>Teléfono:</strong>
+                <p>871 750 9777</p>
+            </div>
+
+            <div class="datos-contacto">
+                <strong>Redes Sociales:</strong>
+                <p>
+                    Tiktok: @momoscoleccionables<br>
+                    Facebook: Momo’s Coleccionables<br>
+                    Instagram: @momoscoleccionables<br>
+                    Correo: momoscoleccionables@gmail.com
+                </p>
+            </div>
+
+            <div class="datos-contacto">
+                <strong>Horarios:</strong>
+                <p>Lunes a Domingo 11am - 8pm</p>
+            </div>
+
+        </div>
+
+        <!-- FORMULARIO DE CONTACTO -->
+        <div class="contenedor-contacto">
+
+            <form class="formulario-contacto" id="formulario-contacto">
+
+                <div class="campo-contacto">
+                    <label for="nombre-contacto">
+                        Nombre Completo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre-contacto"
+                        name="nombre"
+                        required
+                    >
+                </div>
+
+                <div class="campo-contacto">
+                    <label for="telefono-contacto">
+                        Teléfono o correo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="telefono-contacto"
+                        name="telefono"
+                        required
+                    >
+                </div>
+
+                <div class="campo-contacto">
+                    <label for="categoria-contacto">
+                        Categoría
+                    </label>
+
+                    <input
+                        type="text"
+                        id="categoria-contacto"
+                        name="categoria"
+                        required
+                    >
+                </div>
+
+                <div class="campo-contacto">
+                    <label for="figura-contacto">
+                        ¿Qué figura buscas en específico?
+                    </label>
+
+                    <textarea
+                        id="figura-contacto"
+                        name="figura"
+                        required
+                    ></textarea>
+                </div>
+
+                <button
+                    type="submit"
+                    class="boton-enviar-contacto"
+                >
+                    ENVIAR
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- FRANJA DECORATIVA INFERIOR -->
+    <div class="franja-patrones">
+        <img
+            src="stickers.png"
+            alt="Patrones decorativos de Momo's Coleccionables"
+        >
+    </div>
+
+    <!-- LOGO INFERIOR Y COPYRIGHT -->
+    <div class="contenedor-logo-inferior">
+
+        <img
+            src="MM Logos B.png"
+            alt="Logo Momo's Coleccionables"
+            class="logo-inferior"
+        >
+
+        <p class="copyright-inferior">
+            © 2026 MOMO´S COLECCIONABLES. Torreón, Coahuila.
+        </p>
+
+    </div>
+
+    <!-- VENTANA PARA AMPLIAR LAS IMÁGENES DE NOVEDADES -->
+    <div class="modal-novedades" id="modal-novedades" aria-hidden="true">
+
+        <button
+            class="cerrar-modal-novedades"
+            id="cerrar-modal-novedades"
+            type="button"
+            aria-label="Cerrar">
+            &times;
+        </button>
+
+        <img
+            src=""
+            alt="Novedad ampliada"
+            class="imagen-ampliada-novedad"
+            id="imagen-ampliada-novedad"
+        >
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        lucide.createIcons();
+
+        const botonMenu = document.getElementById("boton-menu");
+        const botonCerrar = document.getElementById("boton-cerrar");
+        const menuDesplegable = document.getElementById("menu-desplegable");
+        const fondoOscuro = document.getElementById("fondo-oscuro");
+
+        // REGRESAR AL INICIO
+        function irAlInicio() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        // ABRIR MENÚ
+        botonMenu.addEventListener("click", function() {
+
+            menuDesplegable.classList.add("activo");
+            fondoOscuro.classList.add("activo");
+
+            botonMenu.classList.add("oculto");
+            botonCerrar.classList.add("visible");
+
+        });
+
+        // CERRAR MENÚ
+        function cerrarMenu() {
+
+            menuDesplegable.classList.remove("activo");
+            fondoOscuro.classList.remove("activo");
+
+            botonCerrar.classList.remove("visible");
+            botonMenu.classList.remove("oculto");
+
+        }
+
+        botonCerrar.addEventListener("click", cerrarMenu);
+        fondoOscuro.addEventListener("click", cerrarMenu);
+
+        // CERRAR EL MENÚ AL SELECCIONAR CONTACTOS
+        const enlaceContactos = document.querySelector(
+            '.menu-desplegable a[href="#contacto"]'
+        );
+
+        enlaceContactos.addEventListener("click", function() {
+            cerrarMenu();
+        });
+
+        // LLEVAR LOS OCHO BOTONES DE SERVICIOS A CONTACTO
+        const botonesServicio = document.querySelectorAll(".boton-servicio");
+
+        botonesServicio.forEach(function(boton) {
+
+            boton.addEventListener("click", function() {
+
+                document.getElementById("contacto").scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            });
+
+        });
+
+        // AMPLIAR LAS IMÁGENES DE NOVEDADES
+        const imagenesNovedades = document.querySelectorAll(".imagen-novedad");
+        const modalNovedades = document.getElementById("modal-novedades");
+        const imagenAmpliadaNovedad = document.getElementById("imagen-ampliada-novedad");
+        const cerrarModalNovedades = document.getElementById("cerrar-modal-novedades");
+
+        function abrirNovedad(imagen) {
+
+            imagenAmpliadaNovedad.src = imagen.src;
+            imagenAmpliadaNovedad.alt = imagen.alt;
+
+            modalNovedades.classList.add("abierto");
+            modalNovedades.setAttribute("aria-hidden", "false");
+
+        }
+
+        function cerrarNovedad() {
+
+            modalNovedades.classList.remove("abierto");
+            modalNovedades.setAttribute("aria-hidden", "true");
+
+            imagenAmpliadaNovedad.src = "";
+
+        }
+
+        imagenesNovedades.forEach(function(imagen) {
+
+            imagen.addEventListener("click", function() {
+                abrirNovedad(imagen);
+            });
+
+        });
+
+        cerrarModalNovedades.addEventListener("click", cerrarNovedad);
+
+        modalNovedades.addEventListener("click", function(evento) {
+
+            if (evento.target === modalNovedades) {
+                cerrarNovedad();
+            }
+
+        });
+
+        // CERRAR NOVEDADES CON ESCAPE
+        document.addEventListener("keydown", function(evento) {
+
+            if (
+                evento.key === "Escape" &&
+                modalNovedades.classList.contains("abierto")
+            ) {
+                cerrarNovedad();
+            }
+
+        });
+
+        // FORMULARIO DE CONTACTO
+        const formularioContacto = document.getElementById("formulario-contacto");
+
+        formularioContacto.addEventListener("submit", function(evento) {
+
+            evento.preventDefault();
+
+            const nombre = document.getElementById("nombre-contacto").value;
+            const telefono = document.getElementById("telefono-contacto").value;
+            const categoria = document.getElementById("categoria-contacto").value;
+            const figura = document.getElementById("figura-contacto").value;
+
+            const asunto = encodeURIComponent(
+                "Consulta desde Momo's Coleccionables"
+            );
+
+            const mensaje = encodeURIComponent(
+                "Nombre: " + nombre + "\n" +
+                "Teléfono o correo: " + telefono + "\n" +
+                "Categoría: " + categoria + "\n" +
+                "Figura que busca: " + figura
+            );
+
+            window.location.href =
+                "mailto:momoscoleccionables@gmail.com?subject=" +
+                asunto + "&body=" + mensaje;
+
+        });
+
+    </script>
+
+</body>
+</html>
